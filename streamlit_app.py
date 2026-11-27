@@ -255,7 +255,7 @@ PHONE_REGEX = r"^[0-9+() \-]{7,20}$"
 # Evento fijo (cambia aquí la fecha)
 EVENT_DATE = "2026-12-26"
 event_date = EVENT_DATE
-REGISTRATION_OPEN = False
+REGISTRATION_OPEN = True
 PORTFOLIO_MODE = True
 REGISTRATION_OPEN_DATE = datetime(2026, 11, 29, 7, 0)
 WHATSAPP_PHONE = "34659092227"  # sin + ni espacios (España: 34 + número)
