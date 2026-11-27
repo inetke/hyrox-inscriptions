@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 from supabase import create_client, Client
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 
 # ---------------- Page config ----------------
@@ -255,9 +256,9 @@ PHONE_REGEX = r"^[0-9+() \-]{7,20}$"
 # Evento fijo (cambia aquí la fecha)
 EVENT_DATE = "2026-12-26"
 event_date = EVENT_DATE
-REGISTRATION_OPEN = False
+CANARY_TZ = ZoneInfo("Atlantic/Canary")
 PORTFOLIO_MODE = True
-REGISTRATION_OPEN_DATE = datetime(2026, 11, 27, 13, 57)
+REGISTRATION_OPEN_DATE = datetime(2026, 11, 27, 14, 15, tzinfo=CANARY_TZ)
 WHATSAPP_PHONE = "34659092227"  # sin + ni espacios (España: 34 + número)
 INSTAGRAM_URL = "https://www.instagram.com/rfhyroxtrainingclub?igsh=MTJ3Mnh5aDFzMGMxaA=="
 MAPS_URL = "https://maps.app.goo.gl/GFaQENB6pXwxRyUL7?g_st=ic"
@@ -269,18 +270,25 @@ ENTRADA_USUARIOS = "12€ adulto · 10€ niño/a"
 
 # ---------------- Estado automático del evento ----------------
 
+now = datetime.now(CANARY_TZ)
+
 event_datetime = datetime.strptime(
     f"{EVENT_DATE} 08:00", "%Y-%m-%d %H:%M"
-)
+).replace(tzinfo=CANARY_TZ)
 
-today = datetime.now().date()
+today = now.date()
 event_day = event_datetime.date()
 
 # Cierre automático 3 días antes
 registration_close_datetime = event_datetime - timedelta(days=3)
 
 registration_closed_by_date = (
-    datetime.now() >= registration_close_datetime
+    now >= registration_close_datetime
+)
+
+# Apertura y cierre automático de inscripciones
+REGISTRATION_OPEN = (
+    REGISTRATION_OPEN_DATE <= now < registration_close_datetime
 )
 
 # Estado de la pantalla pública
@@ -298,13 +306,6 @@ elif REGISTRATION_OPEN:
 
 else:
     EVENT_STATUS = "coming_soon"
-    
-if EVENT_STATUS == "open":
-    st.info(
-        "Abre el menú lateral (arriba a la izquierda >>) "
-        "para ver precios, ubicación y contacto."
-    )
-
         
 # ---------------- Secrets / Clients ----------------
 def get_admin_password() -> str | None:
@@ -364,7 +365,11 @@ today = datetime.now()
 if "preview_access" not in st.session_state:
     st.session_state.preview_access = False
 
-if PORTFOLIO_MODE and not REGISTRATION_OPEN and not st.session_state.preview_access:
+if (
+    PORTFOLIO_MODE
+    and EVENT_STATUS == "coming_soon"
+    and not st.session_state.preview_access
+):
 
     st.markdown(
         """
