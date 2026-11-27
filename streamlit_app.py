@@ -258,7 +258,7 @@ EVENT_DATE = "2026-12-26"
 event_date = EVENT_DATE
 CANARY_TZ = ZoneInfo("Atlantic/Canary")
 PORTFOLIO_MODE = True
-REGISTRATION_OPEN_DATE = datetime(2026, 11, 27, 14, 10, tzinfo=CANARY_TZ)
+REGISTRATION_OPEN_DATE = datetime(2026, 11, 29, 7, 10, tzinfo=CANARY_TZ)
 WHATSAPP_PHONE = "34659092227"  # sin + ni espacios (España: 34 + número)
 INSTAGRAM_URL = "https://www.instagram.com/rfhyroxtrainingclub?igsh=MTJ3Mnh5aDFzMGMxaA=="
 MAPS_URL = "https://maps.app.goo.gl/GFaQENB6pXwxRyUL7?g_st=ic"
@@ -906,10 +906,10 @@ with right:
 
             if ok:
 
-                subject = "SIMULACRO HYROX - Christmas Edition - Inscripción recibida (pendiente de pago)"
+                subject = "SIMULACRO HYROX - Christmas Edition 🎄 - Inscripción recibida (pendiente de pago)"
 
                 html = f"""
-                <h2>Inscripción recibida 🏁</h2>
+                <h2>Inscripción recibida</h2>
 
                 <p>Evento SIMULACRO HYROX - Christmas Edition</p>
 
@@ -1074,7 +1074,7 @@ with st.expander("Panel admin"):
 
             for _, row in pendientes_df.iterrows():
 
-                subject = "Recordatorio de pago - SIMULACRO HYROX - Christmas Edition"
+                subject = "Recordatorio de pago - SIMULACRO HYROX - Christmas Edition 🎄"
 
                 html = f"""
                 <p>Hola {row['full_name']},</p>
@@ -1231,7 +1231,7 @@ with st.expander("Panel admin"):
 
                     if row:
 
-                        subject = "SIMULACRO HYROX - Christmas Edition - Hora de salida confirmada"
+                        subject = "SIMULACRO HYROX - Christmas Edition 🎄 - Hora de salida confirmada"
 
                         html = f"""
                         <h2>Tu salida ya está confirmada 🎁</h2>
@@ -1337,7 +1337,7 @@ with st.expander("Panel admin"):
 
             modalidad = row.get("modality") or "Individual"
 
-            subject = "SIMULACRO HYROX - Christmas Edition - Pago recibido y plaza confirmada"
+            subject = "SIMULACRO HYROX - Christmas Edition 🎄 - Pago recibido y plaza confirmada"
 
             html = f"""
             <p>Hola,</p>
@@ -1544,7 +1544,7 @@ with st.expander("Panel admin"):
 
                 if send_email_admin:
 
-                    subject = "SIMULACRO HYROX - Christmas Edition - Inscripción recibida (pendiente de pago)"
+                    subject = "SIMULACRO HYROX - Christmas Edition 🎄 - Inscripción recibida (pendiente de pago)"
 
                     html = f"""
                     <h2>Inscripción recibida</h2>
