@@ -258,7 +258,7 @@ EVENT_DATE = "2026-12-26"
 event_date = EVENT_DATE
 CANARY_TZ = ZoneInfo("Atlantic/Canary")
 PORTFOLIO_MODE = True
-REGISTRATION_OPEN_DATE = datetime(2026, 11, 27, 14, 15, tzinfo=CANARY_TZ)
+REGISTRATION_OPEN_DATE = datetime(2026, 11, 27, 14, 10, tzinfo=CANARY_TZ)
 WHATSAPP_PHONE = "34659092227"  # sin + ni espacios (España: 34 + número)
 INSTAGRAM_URL = "https://www.instagram.com/rfhyroxtrainingclub?igsh=MTJ3Mnh5aDFzMGMxaA=="
 MAPS_URL = "https://maps.app.goo.gl/GFaQENB6pXwxRyUL7?g_st=ic"
