@@ -1492,21 +1492,21 @@ with st.expander("Panel admin"):
 
             if admin_modality in ["Dobles", "Tríos"]:
 
-                if not partner_name.strip():
-                    st.error(
-                        "Nombre del niño/a obligatorio"
-                        if admin_gender == "Kids"
-                        else "Nombre de la segunda persona obligatorio"
-                    )
+                if not partner_full_name.strip():
+                    if admin_gender == "Kids":
+                        st.error("Nombre y apellidos del niño/a obligatorio")
+                    else:
+                        st.error("Nombre de la segunda persona obligatorio")
                     st.stop()
 
+                # Teléfono y email obligatorios excepto en Kids
                 if admin_gender != "Kids":
 
                     if not partner_phone.strip():
                         st.error("Teléfono de la segunda persona obligatorio")
                         st.stop()
 
-                if not partner_email.strip():
+                    if not partner_email.strip():
                         st.error("Email de la segunda persona obligatorio")
                         st.stop()
 
