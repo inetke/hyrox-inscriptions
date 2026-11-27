@@ -915,7 +915,7 @@ with right:
 
                 <ul>
                 <li>Fecha: {event_date}</li>
-                <li>Categoría: {admin_gender} - {admin_modality}</li>
+                <li>Categoría: {gender} - {modality}</li>
 
                 <p>Tu plaza está pendiente de pago.</p>
             
