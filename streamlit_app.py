@@ -705,13 +705,9 @@ with right:
     preview_access = st.session_state.get("preview_access", False)
 
     booking_enabled = (
-        preview_access
-        or (
-            REGISTRATION_OPEN
-            and not registration_closed_by_date
-            and remaining is not None
-            and remaining > 0
-        )
+        EVENT_STATUS == "open"
+        and remaining is not None
+        and remaining > 0
     )
 
     with st.form("booking_form", clear_on_submit=True):
