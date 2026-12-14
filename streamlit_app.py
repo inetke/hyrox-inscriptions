@@ -280,7 +280,7 @@ today = now.date()
 event_day = event_datetime.date()
 
 # Cierre automático 3 días antes
-registration_close_datetime = event_datetime - timedelta(days=3)
+registration_close_datetime = event_datetime - timedelta(days=12)
 
 registration_closed_by_date = (
     now >= registration_close_datetime
