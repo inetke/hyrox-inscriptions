@@ -812,7 +812,7 @@ with right:
 
         submit = st.form_submit_button(
             "Reservar plaza",
-            disabled=not booking_enabled
+            disabled=True
         )
 
         st.warning(
