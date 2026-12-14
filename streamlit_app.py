@@ -257,7 +257,7 @@ PHONE_REGEX = r"^[0-9+() \-]{7,20}$"
 EVENT_DATE = "2026-12-26"
 event_date = EVENT_DATE
 CANARY_TZ = ZoneInfo("Atlantic/Canary")
-PORTFOLIO_MODE = True
+PORTFOLIO_MODE = False
 REGISTRATION_OPEN_DATE = datetime(2026, 11, 29, 7, 10, tzinfo=CANARY_TZ)
 WHATSAPP_PHONE = "34659092227"  # sin + ni espacios (España: 34 + número)
 INSTAGRAM_URL = "https://www.instagram.com/rfhyroxtrainingclub?igsh=MTJ3Mnh5aDFzMGMxaA=="
