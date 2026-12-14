@@ -258,6 +258,7 @@ EVENT_DATE = "2026-12-26"
 event_date = EVENT_DATE
 CANARY_TZ = ZoneInfo("Atlantic/Canary")
 PORTFOLIO_MODE = False
+FORCE_REGISTRATION_CLOSED = True
 REGISTRATION_OPEN_DATE = datetime(2026, 11, 29, 7, 10, tzinfo=CANARY_TZ)
 WHATSAPP_PHONE = "34659092227"  # sin + ni espacios (España: 34 + número)
 INSTAGRAM_URL = "https://www.instagram.com/rfhyroxtrainingclub?igsh=MTJ3Mnh5aDFzMGMxaA=="
@@ -283,12 +284,14 @@ event_day = event_datetime.date()
 registration_close_datetime = event_datetime - timedelta(days=12)
 
 registration_closed_by_date = (
-    now >= registration_close_datetime
+    FORCE_REGISTRATION_CLOSED
+    or now >= registration_close_datetime
 )
 
 # Apertura y cierre automático de inscripciones
 REGISTRATION_OPEN = (
-    REGISTRATION_OPEN_DATE <= now < registration_close_datetime
+    now >= REGISTRATION_OPEN_DATE
+    and not registration_closed_by_date
 )
 
 # Estado de la pantalla pública
